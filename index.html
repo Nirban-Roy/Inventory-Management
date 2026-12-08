@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventory Management System</title>
+<style>
+:root{--bg:#f8f7f4;--card:#fff;--ink:#1a2030;--soft:#586274;--line:#e3e1da;--main:#134e4a;--pop:#c2571a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.15;font-weight:600}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:10px}h3{font-size:1.15rem;margin:26px 0 10px}
+nav{position:sticky;top:0;z-index:5;background:#f8f7f4f0;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav div{max-width:1040px;margin:auto;display:flex;gap:4px;padding:10px 16px;overflow-x:auto}
+nav a{color:var(--soft);text-decoration:none;font-size:.9rem;padding:4px 12px;border-radius:20px;white-space:nowrap}
+nav a:hover,nav a.on{background:var(--main);color:#fff}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+header{background:var(--main);color:#fff;padding:clamp(40px,8vw,76px) 0}
+header h1{font-size:clamp(2rem,6vw,3.2rem);max-width:18ch}
+header p{max-width:54ch;margin:16px 0 24px;color:#ffffffd0}
+.eyebrow{color:var(--pop);font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+header .eyebrow{color:#ffe08a}
+.prose{max-width:70ch}.prose p{margin-bottom:14px;color:var(--soft)}.prose h3{margin:22px 0 6px;color:var(--ink)}
+.tall{max-height:340px;overflow:auto}
+.btn{display:inline-block;background:var(--pop);color:#fff;border:0;border-radius:30px;padding:11px 22px;font:600 .93rem system-ui,sans-serif;text-decoration:none;cursor:pointer}
+section{padding:clamp(40px,7vw,62px) 0 0}
+.lead{color:var(--soft);max-width:66ch;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;align-items:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-width:0}
+.card p{color:var(--soft);font-size:.95rem}
+.dia{display:block;width:100%;max-width:460px;margin:auto}
+.dia text{font:600 14px system-ui,sans-serif;fill:#fff;text-anchor:middle}
+.dia text.small{font-size:12.5px}.dia text.note{fill:#586274;font-size:12px}
+tr[data-id]{cursor:pointer}tr.on{background:#fdeedd}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--soft);margin-top:8px;max-width:70ch}
+.scroll{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.86rem;background:#fff}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--main)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font:.86rem system-ui,sans-serif;color:var(--ink)}
+.tabs button.on{background:var(--main);border-color:var(--main);color:#fff}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+input[type=range]{padding:0;border:0}
+label{display:block;font-size:.82rem;color:var(--soft);margin:8px 0 3px}
+pre{background:#111827;color:#e5edf7;border-radius:12px;padding:14px 16px;overflow-x:auto;margin:16px 0;font-size:.85rem;white-space:pre-wrap}
+.bar{display:grid;grid-template-columns:90px 1fr 40px;gap:10px;align-items:center;margin:8px 0;font-size:.86rem}
+.bar i{display:block;height:15px;border-radius:8px;background:var(--main);transition:width .7s}
+.big{font:700 2rem Georgia,serif;color:var(--main)}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--soft);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div><a href="#concept">Concept</a><a href="#architecture">Architecture</a><a href="#data">Data</a><a href="#demo">Try it</a><a href="#code">Code</a></div></nav>
+<header><div class="wrap"><div class="eyebrow">C console application</div><h1>Inventory Management System</h1><p>A menu-driven program that adds, updates, deletes and lists products, written in C.</p><a class="btn" href="#demo">Try it now</a></div></header>
+<section id='concept'><div class='wrap'><div class='eyebrow'>The concept</div><h2>What it does</h2><p class='lead'>Each product has an ID, a name, a quantity and a price. The program keeps up to 100 of them.</p><div class='prose'><p>Each product is a C struct, and the products sit in an array of up to 100. A menu runs the four actions. Nothing is saved to disk, so the list starts empty each time.</p></div></div></section><section id='architecture'><div class='wrap'><div class='eyebrow'>The architecture</div><h2>How the pieces fit</h2><p class='lead'>A loop shows the menu, reads a choice and calls one function.</p><div class='two'><div class='card'><svg class='dia' viewBox='0 0 448 372' role='img' aria-label='Architecture diagram'><defs><marker id='h' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#586274'/></marker></defs><rect fill='#1D4ED8' stroke='#0B2A6F' stroke-width='2' x='129' y='6' width='190' height='44' rx='22.0'/><text x='224.0' y='33.0'>Menu choice</text><path d='M224 50V90' fill='none' stroke='#586274' stroke-width='2' marker-end='url(#h)'/><rect fill='#6D28D9' stroke='#3B0F7A' stroke-width='2' x='114' y='92' width='220' height='48' rx='8'/><text x='224.0' y='121.0'>Add, update, delete</text><path d='M224 142V190' fill='none' stroke='#586274' stroke-width='2' marker-end='url(#h)' marker-start='url(#h)'/><path fill='#047857' stroke='#023D2C' stroke-width='2' d='M124 200v56c0 11 200 11 200 0v-56'/><ellipse fill='#047857' stroke='#023D2C' stroke-width='2' cx='224.0' cy='200' rx='100.0' ry='8'/><text x='224.0' y='238.0'>Array in memory</text><path d='M224 272V312' fill='none' stroke='#586274' stroke-width='2' marker-end='url(#h)'/><path fill='#B45309' stroke='#5C2A04' stroke-width='2' d='M148 314H314L300 362H134Z'/><text x='224.0' y='343.0'>Display</text></svg></div><div><h3 style='margin-top:0'>What each file does</h3><details><summary>main.c</summary><p>The whole program is in this file. It defines the product record with its ID, name, quantity and price, shows a menu in a loop, and has the functions to add, update, delete and display products. Each product ID can be used only once, and deleting a product moves the later ones back to close the gap.</p></details></div></div></div></section><section id='data'><div class='wrap'><div class='eyebrow'>The data</div><h2>Sample data</h2><p class='lead'>These are sample records only.</p><div class='scroll'><table><tr><th>ID</th><th>Name</th><th>Quantity</th><th>Price</th></tr><tr><td>1</td><td>Notebook</td><td>20</td><td>45.00</td></tr><tr><td>2</td><td>Pen</td><td>150</td><td>10.00</td></tr><tr><td>3</td><td>Calculator</td><td>12</td><td>650.00</td></tr><tr><td>4</td><td>Backpack</td><td>8</td><td>1200.00</td></tr></table></div></div></section><section id='demo'><div class='wrap'><div class='eyebrow'>Try it</div><h2>Try it yourself</h2><p class='lead'>Load the sample products, then click a row to load it.</p><div class='card' style='margin-bottom:18px'><div class='scroll'><table id='list'></table></div></div><div class='two'><div class='card'><label>Product ID</label><input id='pid' type='number' value='1'><label>Name</label><input id='pname' value='Notebook'><label>Quantity</label><input id='pqty' type='number' value='20'><label>Price</label><input id='price' type='number' value='45'><div class='tabs' style='margin-top:14px'><button type='button' data-do='add'>Add</button><button type='button' data-do='update'>Update</button><button type='button' data-do='del'>Delete</button><button type='button' id='sample'>Load sample products</button></div><p id='msg'></p></div><div class='card'><p>Slots used</p><div class='big' id='used'></div></div></div></div></section><section id='code'><div class='wrap'><div class='eyebrow'>The code</div><h2>Run it yourself</h2><p class='lead'>You need a C compiler such as GCC.</p><a class='btn' href='data:application/zip;base64,UEsDBBQAAAAIACUViV2pRhpgEgQAACgNAAAbAAAASW52ZW50b3J5LU1hbmFnZW1lbnQvbWFpbi5jvVZtb9s2EP6uX3FLkcKxFTVO2y92XaB1uiVDu6TzXj7EHkCLlM2UIj2JiisM/u87UqIsqUqTDMECOOKL7rm7h8+d+KL/pH+e9ycToYoZaAU/nb2HSym4ZIFnxsqOgadApJvguxsuWIJLFChbZqsVTrRSAiKVwNSH6WDgw1Wu10r68DO5JTg7v/Lh12yZ45Alwvemz3y4nJJY+PDHex9mWx5p3CNpSHDpR5XohKD1OUm/MIErl8sbFmp+y47Rwbs0ZfFSINj5b58+osPZDB3hb/b5I9cMcRIl1CrwporibFpEbAKQNuozE7XLJ0pUjKv5ds0STFXCViWCBp73tDz3X3jPuAxFRhm8STXlKli/bS4JvmyvJVyuzBqOslCbvKh5/uNhoBo4HXsQrkkCksTsenhyshgXO39nRGquc5xGQhENm4SHbOztxt6t4hQIpSVWrwXd5/KWSa0SZNcg9UOVSX1kXUbQK6bwdgLoza4istRR7+DC2Rm5RJkQAUyJlEobZxArJHdT+EiDuTw4wtASprNE4mDnQSsMybblcLx38UFqlFqJgtrThIt0VIK5lxzCxdkI7AZKSuL6IT3w4fkeN+DU7BrN9iyZMIGTMT7elDnjeDCoEq9oueYLNIXJBJpYdS72MQARCSM0B/aVp92Z7761+wWPsxk9HF7/NZcLTKHm1Zx6PfXP5anfk7gTR5M11EfLLmrZWQ0dWYU5LgqmFjBpHlgpk6PBoONgUA6MQpqFIUtTI5S8ZGVXaDPbUKLZA+VZU6fUThoXtCyDCHepPde2iPS6kqM5Jex9hdsu6irUu/TyMLnsYepSKcJB9pyerYdaeHfp+3saaXh/jEoaho/SScOyUko7aJdjQXanCqpDG+J4icXzpSoTQ+wPdruz2kyvsbsOaeckRZlgD5ZU/+k0Vfj9T5p6YA9qiqoCukEgPsaHA4Jj5BNuHFgFdGNqtzaFAQwXBeGuiI+POw/SZPb/HSBPN4Lk1TfmEW0BXRYMIFvf+WKxeKPzrvb8TU93Vu3CvDiba1OUc+0qbK5tuVS03Ns5HNQhnevDFH/4xP/BaYQYrbLmtKPOffA6S7j1alWfhmATUky47NkQWsTuzWq3i5JPWwJ2vlb2dtHB7CciyYrFOINZnmoWl2Rs13gjg96wkfZczlBW5hOBt82N5kq2OR4G8A5vE8TpvrV9GsDvtrPc+cbLAG9/Rrp3vvEK3yjUtk++9crrAD585W3DognkKktKQrrqvtixy1uuwzWKs1gxPIQkZTAcefXrWU3YzwtV16rKGpyiQfObWbPpNnmJJs2eeL+bV8amXYb3eno9qhGEnOF91vC+SkgcBM1ys3KiLCKZ0KOGlojAFlDwFMCVYAZYo7jICmVb7xV7oJ33L1BLAQIUABQAAAAIACUViV2pRhpgEgQAACgNAAAbAAAAAAAAAAAAAAC2gQAAAABJbnZlbnRvcnktTWFuYWdlbWVudC9tYWluLmNQSwUGAAAAAAEAAQBJAAAASwQAAAAA' download='Inventory-Management.zip'>&#11015; Download the code</a><pre>gcc main.c -o inventory
+./inventory</pre></div></section>
+<footer>Inventory Management System</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const links=$$('nav a');
+addEventListener('scroll',()=>{let id='';$$('section').forEach(s=>{if(s.getBoundingClientRect().top<140)id=s.id});
+  links.forEach(a=>a.classList.toggle('on',a.hash==='#'+id))},{passive:true});
+
+let items=[];
+function show(m){$('#msg').textContent=m;$('#used').textContent=items.length+' / 100';
+  const t=$('#list');t.innerHTML='';const row=(c,tag)=>{const r=t.insertRow();c.forEach(v=>{const d=document.createElement(tag);d.textContent=v;r.append(d)})};
+  row(['ID','Name','Quantity','Price'],'th');items.forEach(p=>{row([p.id,p.name,p.qty,p.price.toFixed(2)],'td');const r=t.rows[t.rows.length-1];r.dataset.id=p.id;
+    r.onclick=()=>{$('#pid').value=p.id;$('#pname').value=p.name;$('#pqty').value=p.qty;$('#price').value=p.price;$$('#list tr').forEach(x=>x.classList.toggle('on',x===r));$('#msg').textContent='Product loaded.'}})}
+$('#sample').onclick=()=>{items=[{"id": 1, "name": "Notebook", "qty": 20, "price": 45}, {"id": 2, "name": "Pen", "qty": 150, "price": 10}, {"id": 3, "name": "Calculator", "qty": 12, "price": 650}, {"id": 4, "name": "Backpack", "qty": 8, "price": 1200}];show('Sample products loaded.')};
+$$('[data-do]').forEach(b=>b.onclick=()=>{const p={id:+$('#pid').value,name:$('#pname').value,qty:+$('#pqty').value,price:+$('#price').value},
+  i=items.findIndex(x=>x.id===p.id),k=b.dataset.do;
+  if(k==='add'){if(!$('#pid').value||!p.name.trim())return show('Enter a product ID and name.');if(i>=0)return show('Product ID already exists.');if(items.length>=100)return show('Inventory is full. Cannot add more products.');items.push(p);show('Product added successfully.')}
+  else if(i<0)show('Product not found.');
+  else if(k==='update'){items[i]=p;show('Product details updated successfully.')}
+  else{items.splice(i,1);show('Product deleted successfully.')}});
+show('Inventory is empty.');
+</script>
+</body>
+</html>
